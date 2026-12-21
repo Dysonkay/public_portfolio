@@ -1,0 +1,23 @@
+HSRP Assignment 
+
+R1
+- g0/0 to vlan x internet
+- g0-1 to distsw1 (trunk)
+- g0/2 to distsw2 (trunk)
+
+distsw1
+- g0/1 to R1 (trunk)
+- f0/1-2 etherchannel to distsw2 (trunk) 192.168.0.2
+- g0/2 to accsw1 (trunk)
+
+distsw2
+- g0/1 to R1 (trunk)
+- f0/1-2 etherchannel to distsw1 (trunk) 192.168.0.3
+- g0/2 to accsw1 (trunk)
+
+accsw1
+- g0/1 to distsw1 (trunk)
+- g0/2 to distsw2 (trunk)
+- f0/1 access port for pc1 (vlan x and y (management))
+- f0/2 access port for pc2 (vlan y and z (management))
+
